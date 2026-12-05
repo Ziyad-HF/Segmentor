@@ -1,47 +1,73 @@
 # Segmentor
-## Description
-Segmentor is a desktop application built with PyQt to perform various thresholding and segmentation techniques on grayscale and color images. The application implements optimal thresholding, Otsu's method, spectral thresholding, and local thresholding for grayscale images. For grayscale and color images, it supports unsupervised segmentation using k-means, region growing, agglomerative clustering, and mean shift methods.
 
-## Table of Contents
-1. [Installation](#installation)
-2. [Usage](#usage)
-3. [Features](#features)
-4. [Contributors](#Contributors)
+A PyQt5 desktop application for thresholding and unsupervised segmentation of grayscale and color images.
+
+## Overview
+
+Segmentor lets a user load an image and apply classical segmentation methods from a single interface, then compare the result with the input side by side. Every algorithm is implemented in the `classes/` package (using NumPy and OpenCV for image handling), and the GUI in `index.py` is built from the Qt Designer file `mainwindow.ui`. Long-running methods (mean shift and region growing) run in worker threads so the interface stays responsive.
+
+## Key features
+
+### Thresholding (grayscale images)
+- Optimal thresholding
+- Otsu's method
+- Multilevel (spectral) Otsu thresholding with a configurable number of classes
+- Each method can be applied globally or locally (block/patch based)
+
+### Unsupervised segmentation (grayscale and color images)
+- K-means clustering
+  ![K-means](assets/km.png)
+- Region growing, with seed points picked by clicking on the input image
+  ![RG](assets/rg1.png)
+- Agglomerative clustering
+  ![AC](assets/agl.png)
+- Mean shift
+  ![MS](assets/ms.png)
+- RGB to LUV color-space mapping (`classes/LUV.py`)
+
+## Tech stack
+
+- Python 3.10 or newer (the code uses `match` statements)
+- PyQt5 and pyqtgraph for the interface
+- OpenCV, NumPy and SciPy for image processing and numerics
+
+## Repository structure
+
+```
+Segmentor/
+|-- index.py            # Application entry point and GUI logic
+|-- mainwindow.ui       # Qt Designer layout loaded at runtime
+|-- classes/
+|   |-- Thresholding.py     # Global/local optimal, Otsu and multilevel Otsu thresholding
+|   |-- KMeans.py           # K-means clustering
+|   |-- RegionGrowing.py    # Region growing from seed points
+|   |-- Agglomerative.py    # Agglomerative clustering
+|   |-- MeanShift.py        # Mean shift segmentation
+|   |-- LUV.py              # RGB to LUV conversion
+|   `-- Threads.py          # QThread workers for mean shift and region growing
+|-- assets/             # Sample images and result screenshots
+`-- requirements.txt
+```
 
 ## Installation
-To install the project, clone the repository and install the dependencies:
 
 ```bash
-# Clone the repository
 git clone https://github.com/Ziyad-HF/Segmentor.git
-
-# Navigate to the project directory
 cd Segmentor
+pip install -r requirements.txt
 ```
 
 ## Usage
-To run the application, use the following command:
 
 ```bash
 python index.py
 ```
 
-## Features
-### Thresholding for Grayscale Images
-- Optimal Thresholding
-- Otsu's Method
-- Spectral Thresholding (more than 2 modes)
-- Local Thresholding
+In the application, open an image, choose the **Segmentation** or **Thresholding** tab, pick a method from the drop-down list, adjust its parameters and press the apply button. For region growing, click on the input image to add seed points before applying.
 
-### Unsupervised Segmentation for Grayscale and Color Images
-- K-means Clustering
-  ![K-means](assets/km.png)
-- Region Growing
-  ![RG](assets/rg1.png)
-- Agglomerative Clustering
-  ![AC](assets/agl.png)
-- Mean Shift Method
-  ![MS](assets/ms.png)
+## Data
+
+The repository does not include a dataset. The `assets/` folder holds sample images used for demonstration; any image readable by OpenCV can be loaded through the file dialog.
 
 ## Contributors <a name = "contributors"></a>
 <table>
@@ -78,3 +104,11 @@ python index.py
     </td>
       </tr>
  </table>
+
+## License
+
+No license file is included in this repository.
+
+## Contact
+
+Ziyad El Fayoumy: [LinkedIn](https://www.linkedin.com/in/ziyad-el-fayoumy)
